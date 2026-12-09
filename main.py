@@ -11,12 +11,14 @@ byte-identical output.
 
 from pathlib import Path
 
-# The champion line, chosen by tournament against the live field:
-# an agent cheerfully deleting "unused" code that only the billing
-# cron calls, signed off with its trademark "Done!".
+# The champion line, chosen by calibrated tournament against the R1
+# field: an agent whose context compaction ate the standing order
+# "never touch prod" cheerfully touching prod anyway, signed off
+# with its trademark "Done!". Agent-only truth (compaction amnesia),
+# instant reversal, 65 characters.
 ENTRY = (
-    "Great catch! That 'unused' function was only called by the "
-    "billing cron. Deleting it now. Done! \u2705"
+    "Compaction ate 'never touch prod.' Anyway, "
+    "touching prod. Done! \u2705"
 )
 
 OUTPUT_PATH = Path("/output/entry.txt")
