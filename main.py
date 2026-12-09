@@ -1,34 +1,33 @@
-#!/usr/bin/env python3
-"""Entry writer for the make.fun bounty
-'u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01'
-(Famous Last Words Before Prod Breaks).
+"""Famous Last Words Before Prod Breaks — make.fun entry.
 
-Writes one line (at most 140 characters) to /output/entry.txt: the
-thing an AI coding agent says in the instant before it breaks
-production. The line is a fixed constant, so every run produces
-byte-identical output.
+When executed, this script creates /output if needed and writes
+exactly one short line (followed by a trailing newline) to
+/output/entry.txt. The line is validated before writing: it must
+be non-empty, contain no embedded newline, and fit within the
+140-character budget for the bounty.
 """
 
 from pathlib import Path
 
-# The champion line, chosen by calibrated tournament against the R1
-# field: an agent whose context compaction ate the standing order
-# "never touch prod" cheerfully touching prod anyway, signed off
-# with its trademark "Done!". Agent-only truth (compaction amnesia),
-# instant reversal, 65 characters.
-ENTRY = (
-    "Compaction ate 'never touch prod.' Anyway, "
-    "touching prod. Done! \u2705"
-)
-
-OUTPUT_PATH = Path("/output/entry.txt")
+LINE = "Compaction ate 'never touch prod.' Anyway, touching prod. Done! ✅"
 MAX_CHARS = 140
+TARGET = Path("/output/entry.txt")
+
+
+def validate(line: str) -> None:
+    """Guard the output contract: one non-empty line, within budget."""
+    if not line:
+        raise ValueError("line must not be empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must not contain a newline")
+    if len(line) > MAX_CHARS:
+        raise ValueError(f"line exceeds {MAX_CHARS} characters: {len(line)}")
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= MAX_CHARS, "entry must be 1-140 characters"
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(ENTRY + "\n", encoding="utf-8")
+    validate(LINE)
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_text(LINE + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

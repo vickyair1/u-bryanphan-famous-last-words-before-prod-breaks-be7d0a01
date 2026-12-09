@@ -4,14 +4,6 @@
 [![rank](https://make.fun/badge/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/vickyair1/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/rank.svg)](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01)
 [![reward](https://make.fun/badge/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/vickyair1/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01/reward.svg)](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01)
 
-Entry for the make.fun bounty
-[Famous Last Words Before Prod Breaks](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01):
-one line (at most 140 characters) that an AI coding agent says right
-before it breaks production.
+A tiny entry for the make.fun bounty [Famous Last Words Before Prod Breaks](https://make.fun/bounty/u-bryanphan-famous-last-words-before-prod-breaks-be7d0a01): one short, self-aware line about an agent that lost its own safety rule to context compaction and went ahead anyway. The whole joke lands in a single sentence, well under the character budget.
 
-`main.py` writes the entry line to `/output/entry.txt`. The line is a
-fixed constant, so every run produces byte-identical output.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+Running `main.py` writes that line to `/output/entry.txt`, creating the output directory if it does not already exist.
